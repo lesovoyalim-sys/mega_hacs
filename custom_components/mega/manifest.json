@@ -10,10 +10,12 @@
   "ssdp": [],
   "zeroconf": [],
   "homekit": {},
-  "after_dependencies": ["mqtt"],
+  "after_dependencies": [
+    "mqtt"
+  ],
   "codeowners": [
     "@lesovoyalim-sys"
   ],
   "issue_tracker": "https://github.com/lesovoyalim-sys/mega_hacs/issues",
-  "version": "v1.2.0"
+  "version": "v1.2.1"
 }

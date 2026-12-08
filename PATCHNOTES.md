@@ -78,6 +78,28 @@
    поднялись, свет управляется из HA и с клавиш.
 3. Отдельно проверено, что `OptionsFlow` работает и на 2024.12 (там свойство ещё с сеттером).
 
+## v1.2.1 (08.12.2026)
+
+### `__init__.py` — убран `bind_hass`
+
+```diff
+-from homeassistant.helpers.service import bind_hass
+...
+-@bind_hass
+ async def _get_port(hass: HomeAssistant, call: ServiceCall):
+...
+-@bind_hass
+ async def _run_cmd(hass: HomeAssistant, call: ServiceCall):
+```
+
+**Почему:** `homeassistant.helpers.service.bind_hass` удалён в Core **2026.12**. Импорт на уровне
+модуля → `ImportError` → `Setup failed for custom integration 'mega'`, весь свет и розетки
+становятся недоступны.
+
+**Почему это безопасно:** декоратор был избыточен. Сервисы регистрируются как
+`hass.services.async_register(DOMAIN, 'get_port', partial(_get_port, hass), ...)` —
+`hass` уже подставляется через `functools.partial`, а `bind_hass` лишь дублировал эту подстановку.
+
 ## Что предстоит проверить при обновлении Core
 
 При каждом шаге лестницы Core (2025.1 → 2025.6 → 2025.8 → 2025.12 → 2026.6 → 2026.12)
